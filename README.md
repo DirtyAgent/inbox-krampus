@@ -14,7 +14,19 @@ never enters the Sprite; calls go through the Sprites gateway
 
 The interface is deliberately hideous: blinking Christmas lights, falling
 snow, a repeating ugly-sweater stripe background, Comic Sans, dashed gold
-borders. It is, we believe, the most gloriously tacky agent of Hack-mas.
+borders, a marquee, a fake visitor counter, an ASCII Krampus, synthesized
+jingle bells and a sparkle cursor trail. It is, we believe, the most
+gloriously tacky agent of Hack-mas.
+
+## Safety notes
+
+- The Box connector connection is scoped with
+  `access_policy: name_prefix=inbox-krampus`, so the public demo can only
+  touch files under that prefix in a dedicated, otherwise-empty Box account.
+  It never sees a real mailbox: input is seed samples or whatever a visitor
+  pastes into the form.
+- The Box credential lives in the Sprites connector gateway, not on the
+  Sprite, so nothing the agent runs can read or leak it.
 
 ## Run it
 
