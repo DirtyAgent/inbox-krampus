@@ -140,9 +140,29 @@ td,th{{border:2px dotted #0c5a1e;padding:8px;text-align:left}}
 button{{font-family:inherit;font-size:24px;background:#ffd700;border:4px outset #b3001b;border-radius:14px;padding:10px 22px;cursor:pointer}}
 textarea{{width:90%;height:90px;font-family:inherit}}
 pre{{background:#111;color:#7dff7d;text-align:left;padding:14px;overflow:auto;max-width:900px;margin:auto}}
+@keyframes rainbow{{0%{{color:#ff0044}}20%{{color:#ffd700}}40%{{color:#00e676}}60%{{color:#2979ff}}80%{{color:#ff6d00}}100%{{color:#ff0044}}}}
+h1{{animation:rainbow 1.2s linear infinite}}
+@keyframes wiggle{{0%,100%{{transform:rotate(-2deg)}}50%{{transform:rotate(2deg) scale(1.04)}}}}
+.wiggle{{display:inline-block;animation:wiggle .6s ease-in-out infinite}}
+@keyframes spin{{to{{transform:rotate(360deg)}}}}
+.spin{{display:inline-block;animation:spin 3s linear infinite;font-size:34px}}
+marquee{{background:#000;color:#7dff7d;font-size:20px;border:3px groove #ffd700;padding:6px}}
+.ascii{{background:transparent;color:#ffe082;text-align:center;font-family:monospace;font-size:15px;line-height:1.15}}
+.counter{{background:#000;color:#0f0;font-family:monospace;border:3px inset #888;display:inline-block;padding:4px 14px;letter-spacing:4px}}
+.badge{{background:#ff0044;color:#fff;border:3px dashed #fff;border-radius:50%;padding:10px;font-weight:bold;animation:blink .4s infinite alternate}}
+.sparkle{{position:fixed;pointer-events:none;animation:fall 1s linear forwards;z-index:9}}
 </style></head><body>
 <div class=lights>{lights}</div>
-<h1>🎄👹 INBOX KRAMPUS 👹🎄</h1>
+<marquee scrollamount=9>🎄 WELCOME TO KRAMPUS'S HOME PAGE 🎄 BEST VIEWED AT 800x600 IN NETSCAPE NAVIGATOR 🎄 SIGN MY GUESTBOOK 🎄 NO SPAMMERS WERE HARMED (THEY GOT COAL) 🎄</marquee>
+<h1><span class=spin>⭐</span> <span class=wiggle>👹</span> INBOX KRAMPUS <span class=wiggle>👹</span> <span class=spin>⭐</span></h1>
+<pre class=ascii>
+   \\\\  /   KRAMPUS SEES YOUR INBOX   \\  /
+    \\\\/     KRAMPUS KNOWS WHO'S NAUGHTY \\/
+   (o o)   ~~~ coal for the spammers ~~~
+  &lt;|###|&gt;  candy canes for the nice
+   /   \\\\   MERRY HACK-MAS, FILTHY SPAMMER
+</pre>
+<p><span class=badge>NEW!</span> You are visitor <span class=counter>000666</span> <span class=badge>HOT!</span></p>
 <p style="font-size:22px">The Christmas demon in the ugliest sweater on the internet.<br>
 He judges your spam. Naughty senders get COAL. 🪨 Nice senders get candy canes. 🍬</p>
 <div class=sweater>
@@ -154,11 +174,29 @@ He judges your spam. Naughty senders get COAL. 🪨 Nice senders get candy canes
 </form></div>
 {results}
 <div class=lights>{lights}</div>
+<p>🚧 UNDER CONSTRUCTION SINCE 1997 🚧 · 📖 <u>Sign the guestbook</u> · 📧 <u>Email the Krampus</u> · 🏆 Winner: Ugliest Sweater (self-awarded)<br>
+<small>Runs on a Fly.io Sprite · battle reports filed to Box via the Sprites connector · no real mailbox was read</small></p>
 <script>
 for(let i=0;i<60;i++){{let s=document.createElement('div');s.className='snow';s.textContent='❄';
 s.style.left=Math.random()*100+'vw';s.style.fontSize=(10+Math.random()*22)+'px';
 s.style.animationDuration=(4+Math.random()*7)+'s';s.style.animationDelay=(-Math.random()*8)+'s';
 document.body.appendChild(s);}}
+// jingle-bell arpeggio + coal thud, synthesized (no audio files)
+function jingle(){{try{{let ctx=new (window.AudioContext||window.webkitAudioContext)();
+[1318,1318,1318,1318,1318,1318,1318,1567,1046,1174,1318].forEach(function(f,i){{
+let o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=f;
+g.gain.setValueAtTime(.18,ctx.currentTime+i*.16);
+g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.16+.3);
+o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.16);o.stop(ctx.currentTime+i*.16+.32);}});
+let o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=70;
+g.gain.setValueAtTime(.5,ctx.currentTime+1.9);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+2.4);
+o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+1.9);o.stop(ctx.currentTime+2.45);
+}}catch(e){{}}}}
+document.querySelectorAll('button').forEach(function(b){{b.addEventListener('click',jingle);}});
+// sparkle cursor trail, because taste is dead
+document.addEventListener('mousemove',function(e){{let s=document.createElement('div');
+s.className='sparkle';s.textContent='✨';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
+document.body.appendChild(s);setTimeout(function(){{s.remove();}},1000);}});
 </script></body></html>"""
 
 LIGHTS = "".join(
