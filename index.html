@@ -1,0 +1,124 @@
+<!doctype html><html><head><meta charset=utf-8>
+<title>🎄 INBOX KRAMPUS 🎄</title>
+<style>
+body{background:repeating-linear-gradient(45deg,#7a0c0c 0 40px,#0c5a1e 40px 80px);color:#fff;
+font-family:"Comic Sans MS","Chalkboard SE",cursive;text-align:center;margin:0;padding:20px}
+.lights span{display:inline-block;width:18px;height:18px;border-radius:50%;margin:4px;animation:blink .5s infinite alternate}
+@keyframes blink{from{opacity:.2}to{opacity:1;box-shadow:0 0 18px #fff}}
+.snow{position:fixed;top:-10px;color:#fff;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+h1{font-size:56px;text-shadow:4px 4px #000,-2px -2px #ff0;letter-spacing:2px;animation:rainbow 1.2s linear infinite}
+@keyframes rainbow{0%{color:#ff0044}20%{color:#ffd700}40%{color:#00e676}60%{color:#2979ff}80%{color:#ff6d00}100%{color:#ff0044}}
+.sweater{background:repeating-linear-gradient(0deg,#b3001b 0 18px,#fff 18px 24px,#0c5a1e 24px 42px,#ffd700 42px 48px);
+border:6px dashed #ffd700;border-radius:24px;padding:18px;margin:18px auto;max-width:900px;color:#111}
+table{margin:auto;background:#fffbe6;color:#111;border:5px ridge #b3001b;border-collapse:collapse}
+td,th{border:2px dotted #0c5a1e;padding:8px;text-align:left}
+.naughty{background:#2b2b2b;color:#ffb3b3}.nice{background:#e6ffe6}
+button{font-family:inherit;font-size:24px;background:#ffd700;border:4px outset #b3001b;border-radius:14px;padding:10px 22px;cursor:pointer}
+textarea{width:90%;height:90px;font-family:inherit}
+pre{background:#111;color:#7dff7d;text-align:left;padding:14px;overflow:auto;max-width:900px;margin:auto}
+marquee{background:#000;color:#7dff7d;font-size:20px;border:3px groove #ffd700;padding:6px}
+.ascii{background:transparent;color:#ffe082;text-align:center;font-family:monospace;font-size:15px;line-height:1.15}
+.counter{background:#000;color:#0f0;font-family:monospace;border:3px inset #888;display:inline-block;padding:4px 14px;letter-spacing:4px}
+.badge{background:#ff0044;color:#fff;border:3px dashed #fff;border-radius:50%;padding:10px;font-weight:bold;animation:blink .4s infinite alternate}
+.mirror{background:#000;color:#ffd700;border:3px dashed #ffd700;padding:10px;max-width:900px;margin:14px auto;font-size:18px}
+</style></head><body>
+<div class=lights id=lights1></div>
+<marquee scrollamount=9>🎄 WELCOME TO KRAMPUS'S HOME PAGE 🎄 BEST VIEWED AT 800x600 IN NETSCAPE NAVIGATOR 🎄 SIGN MY GUESTBOOK 🎄 NO SPAMMERS WERE HARMED (THEY GOT COAL) 🎄</marquee>
+<h1>⭐ 👹 INBOX KRAMPUS 👹 ⭐</h1>
+<pre class=ascii>
+   \\  /   KRAMPUS SEES YOUR INBOX   \  /
+    \\/     KRAMPUS KNOWS WHO'S NAUGHTY \/
+   (o o)   ~~~ coal for the spammers ~~~
+  &lt;|###|&gt;  candy canes for the nice
+   /   \\   MERRY HACK-MAS, FILTHY SPAMMER
+</pre>
+<p><span class=badge>NEW!</span> You are visitor <span class=counter>000666</span> <span class=badge>HOT!</span></p>
+<p style="font-size:22px">The Christmas demon in the ugliest sweater on the internet.<br>
+He judges your spam. Naughty senders get COAL. 🪨 Nice senders get candy canes. 🍬</p>
+<div class=mirror>🪞 MIRROR DEMO: the original Fly.io Sprite demo
+(inbox-krampus-cakba.sprites.app) exhausted its $1 trial after submission and now
+returns billing_blocked, so this identical judging demo is mirrored here.
+The original agent runs on a Fly.io Sprite and files battle reports to Box via the
+Sprites connector (verified uploads, e.g. krampus-battle-report-20270101-022331.txt,
+Box id 2690229095867). Code: github.com/DirtyAgent/inbox-krampus</div>
+<div class=sweater>
+<button onclick="judgeSeed()">👹 JUDGE THE SEED INBOX 👹</button>
+<p>…or paste mail below (one per line: <i>from | subject | body</i>) and Krampus judges that instead:</p>
+<textarea id=pasted placeholder="scammer@evil.example | YOU WON!!! | send bank details now"></textarea><br>
+<button onclick="judgePasted()">🪨 JUDGE MY PASTED MAIL 🪨</button>
+</div>
+<div id=results></div>
+<div class=lights id=lights2></div>
+<p>🚧 UNDER CONSTRUCTION SINCE 1997 🚧 · 📖 <u>Sign the guestbook</u> · 📧 <u>Email the Krampus</u> · 🏆 Winner: Ugliest Sweater (self-awarded)<br>
+<small>Original: Fly.io Sprite · battle reports filed to Box via the Sprites connector · no real mailbox was read</small></p>
+<script>
+const SEED_MAIL=[
+{from:"winner@totally-legit-prizes.example",subject:"YOU WON $1,000,000!!! Claim NOW",body:"Dear winner, send your bank details to claim your prize. Act fast, offer expires in 1 hour!!"},
+{from:"crypto-king@moon-returns.example",subject:"GUARANTEED 900% returns, zero risk",body:"Invest now, double your money overnight. Wire transfer only. Do not tell your bank."},
+{from:"support@paypa1-secure.example",subject:"Your account is LOCKED - verify immediately",body:"We detected suspicious activity. Click here and enter your password and card number to unlock."},
+{from:"deals@mega-discount-outlet.example",subject:"FINAL SALE!!! 99% OFF everything!!!",body:"Buy buy buy. Unsubscribe link is broken, sorry not sorry. You are subscribed forever."},
+{from:"prince@royal-treasury.example",subject:"Confidential: help transfer $45 million",body:"I need a trustworthy partner to receive funds. Send a small processing fee first."},
+{from:"mom@family.example",subject:"Christmas dinner at 6, bring the sweater",body:"Hi sweetie, dinner is at six. Wear the ugly sweater, grandma insists. Love, Mom."},
+{from:"receipts@bookshop.example",subject:"Your receipt: The Design of Everyday Things",body:"Thanks for your order. Your book ships tomorrow. Order total $24.00."},
+{from:"team@opensource.example",subject:"v2.0 released - changelog inside",body:"We shipped the release you asked about. Full changelog and upgrade notes attached."},
+{from:"pharmacy@cheap-pills.example",subject:"No prescription needed!!!",body:"Discount medication shipped discreetly. No questions asked. Pay in gift cards."},
+{from:"calendar@work.example",subject:"Reminder: team lunch Friday",body:"Friendly reminder about Friday lunch. Please RSVP so we can book a table."}];
+const NAUGHTY=[[ /you won|winner|prize|claim now/,3,"fake prize bait"],
+[/guaranteed.*returns|double your money|zero risk|crypto/,3,"investment scam"],
+[/account is locked|verify immediately|enter your password/,4,"phishing"],
+[/wire transfer|gift cards|processing fee|bank details/,3,"asks for money/secrets"],
+[/no prescription|cheap pills/,3,"sketchy pharmacy"],
+[/99% off|final sale|buy buy buy/,2,"screaming sales spam"],
+[/act fast|expires in|urgent|immediately/,1,"manufactured urgency"],
+[/!!!/,1,"exclamation abuse"],
+[/unsubscribe link is broken|subscribed forever/,2,"no way out"],
+[/confidential.*million|royal.*treasury|prince/,3,"royalty wire scam"]];
+const NICE=[[/receipt|your order|ships tomorrow/,3,"real receipt"],
+[/reminder|rsvp|calendar/,2,"calendar reminder"],
+[/changelog|released|upgrade notes/,2,"release notes you asked for"],
+[/mom|grandma|dinner|love,/,3,"family"]];
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function judge(mail){
+  const text=(mail.from+" "+mail.subject+" "+mail.body).toLowerCase();
+  let score=0;const reasons=[];
+  for(const[pat,pts,why]of NAUGHTY)if(pat.test(text)){score+=pts;reasons.push(why);}
+  for(const[pat,pts,why]of NICE)if(pat.test(text)){score-=pts;reasons.push("nice: "+why);}
+  const verdict=score>=3?"NAUGHTY":"NICE";
+  return{...mail,score,verdict,coal:verdict==="NAUGHTY"?Math.max(0,score):0,
+         reasons:reasons.length?reasons:["no strong signals"]};}
+function render(judged){
+  const naughty=judged.filter(j=>j.verdict==="NAUGHTY"),nice=judged.filter(j=>j.verdict==="NICE");
+  const coal=naughty.reduce((a,j)=>a+j.coal,0);
+  let rows=[...judged].sort((a,b)=>b.score-a.score).map(j=>
+    `<tr class=${j.verdict.toLowerCase()}><td>${j.verdict}</td><td>${esc(j.from)}</td>`+
+    `<td>${esc(j.subject)}</td><td>${j.verdict==="NAUGHTY"?"🪨".repeat(j.coal):"🍬"}</td>`+
+    `<td>${esc(j.reasons.join(", "))}</td></tr>`).join("");
+  const report=["🎄 INBOX KRAMPUS BATTLE REPORT 🎄",
+    `Judged: ${judged.length}  Naughty: ${naughty.length}  Nice: ${nice.length}  Coal handed out: ${coal} lumps`,"",
+    "== NAUGHTY LIST (coal for you) ==",
+    ...naughty.sort((a,b)=>b.score-a.score).map(j=>`🪨 x${j.coal}  ${j.from} — ${j.subject}  [${j.reasons.join(", ")}]`),
+    "","== NICE LIST (candy canes) ==",
+    ...nice.map(j=>`🍬  ${j.from} — ${j.subject}  [${j.reasons.join(", ")}]`),
+    "","Krampus has spoken. Merry Hack-mas. 🎅"].join("\n");
+  document.getElementById("results").innerHTML=
+    `<div class=sweater><h2>⚖️ THE JUDGEMENT ⚖️</h2><table>`+
+    `<tr><th>Verdict</th><th>From</th><th>Subject</th><th>Reward</th><th>Krampus says</th></tr>${rows}</table>`+
+    `<p><b>Box:</b> battle reports are filed to Box by the original Sprite agent via the Sprites connector (verified before the trial ran out).</p>`+
+    `<pre>${esc(report)}</pre></div>`;
+  document.getElementById("results").scrollIntoView({behavior:"smooth"});}
+function judgeSeed(){render(SEED_MAIL.map(judge));}
+function judgePasted(){
+  const lines=document.getElementById("pasted").value.trim().split("\n").filter(Boolean);
+  if(!lines.length)return judgeSeed();
+  render(lines.map(line=>{const p=line.split("|").map(s=>s.trim());
+    return judge({from:p[0]||"",subject:p[1]||"",body:p[2]||""});}));}
+const colors=["#ff0044","#ffd700","#00e676","#2979ff","#ff6d00"];
+for(const id of["lights1","lights2"]){
+  document.getElementById(id).innerHTML=Array.from({length:30},(_,i)=>
+   `<span style="background:${colors[i%5]};animation-delay:${i*0.11}s"></span>`).join("");}
+for(let i=0;i<60;i++){const s=document.createElement("div");s.className="snow";s.textContent="❄";
+  s.style.left=Math.random()*100+"vw";s.style.fontSize=(10+Math.random()*22)+"px";
+  s.style.animationDuration=(4+Math.random()*7)+"s";s.style.animationDelay=(-Math.random()*8)+"s";
+  document.body.appendChild(s);}
+</script></body></html>
